@@ -1,0 +1,48 @@
+
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "C:/Program Files/nodejs/npx.cmd",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    },
+    "mysql": {
+      "command": "C:/Users/Rajesh/AppData/Local/Programs/Python/Python315/Scripts/mysql_mcp_server.exe",
+      "env": {
+        "MYSQL_HOST": "localhost",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "admin",
+        "MYSQL_PASSWORD": "admin",
+        "MYSQL_DATABASE": "rahulshettyacademy"
+      }
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/yourname/projects",
+        "D:/Workspace/LLM-MCP+(AI+Agent)/LLM-MCP(AI Agent)"
+      ]
+    },
+    "excel": {
+      "command": "node",
+      "args": [
+        "D:/softwares/excel-mcp-server/dist/index.js"
+      ]
+    },
+    "jmeter": {
+      "command": "C:/Program Files/nodejs/npx.cmd",
+      "args": [
+        "-y",
+        "jmeter-mcp-server"
+      ],
+      "env": {
+        "JMETER_HOME": "D:\\softwares\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3",
+        "JMETER_MCP_WORKSPACE": "D:\\Workspace\\JMeter-MCP\\workspace"
+      }
+    }
+  }
+}

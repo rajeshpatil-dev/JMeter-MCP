@@ -1,0 +1,61 @@
+Act as a Senior Performance Test Engineer specializing in Apache JMeter.
+
+I want to create a JMeter performance test using the connected JMeter MCP server.
+
+Test Name: Google Homepage Smoke Performance Test
+
+Target:
+- Protocol: HTTPS
+- Server: www.google.com
+- Method: GET
+- Path: /
+
+Thread Group:
+- Number of virtual users: 2
+- Ramp-up period: 1 second
+- Loop count: Infinite
+- Scheduler: Enabled
+- Duration: 60 seconds
+
+Pacing:
+- Add a Constant Timer.
+- Thread delay: 2000 milliseconds.
+- Apply the timer to the HTTP request.
+
+Add the following components:
+1. Test Plan
+2. Thread Group
+3. HTTP Request Defaults
+4. HTTP GET Sampler
+5. Constant Timer
+6. Response Assertion to validate HTTP 200
+7. Aggregate Report
+8. Summary Report
+9. View Results Tree (disabled by default)
+
+Execution requirements:
+
+1. First inspect the available JMeter MCP tools.
+2. Use the actual supported MCP tools to create the test plan.
+3. Do not invent MCP tool names.
+4. Display the complete test-plan tree.
+5. Validate all component configurations.
+6. Save the test plan as Google_Smoke_Test.jmx.
+7. Save it under D:\Workspace\JMeter-MCP\workspace.
+8. Do not execute the test until I approve it.
+
+After approval, execute the test and collect:
+- Total samples
+- Successful requests
+- Failed requests
+- Average response time
+- Minimum response time
+- Maximum response time
+- Median response time
+- P90, P95 and P99
+- Throughput
+- Error percentage
+
+Generate a management-friendly performance summary.
+
+This is a small connectivity smoke test, not an authorized capacity or stress test of Google's infrastructure.

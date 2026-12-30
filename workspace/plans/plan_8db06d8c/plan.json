@@ -1,0 +1,96 @@
+{
+  "planId": "plan_8db06d8c",
+  "name": "Google Homepage Smoke Performance Test",
+  "createdAt": "2026-12-30T06:10:20.297Z",
+  "root": {
+    "id": "node_103ab72b",
+    "type": "TestPlan",
+    "name": "Google Homepage Smoke Performance Test",
+    "props": {},
+    "children": [
+      {
+        "id": "node_59ab3deb",
+        "type": "ThreadGroup",
+        "name": "Smoke Thread Group",
+        "props": {
+          "numThreads": 2,
+          "rampTimeSeconds": 1,
+          "loops": -1,
+          "durationSeconds": 60
+        },
+        "children": [
+          {
+            "id": "node_60d8fcdb",
+            "type": "HTTPSamplerProxy",
+            "name": "GET Google Homepage",
+            "props": {
+              "method": "GET",
+              "path": "/"
+            },
+            "children": [
+              {
+                "id": "node_60374087",
+                "type": "ConstantTimer",
+                "name": "Constant Timer - 2000 ms",
+                "props": {
+                  "delayMs": 2000
+                },
+                "children": []
+              },
+              {
+                "id": "node_b8d9f9ba",
+                "type": "ResponseAssertion",
+                "name": "Assert HTTP 200",
+                "props": {
+                  "testField": "response_code",
+                  "matchType": "equals",
+                  "patterns": [
+                    "200"
+                  ],
+                  "not": false
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "node_29b47fbf",
+            "type": "ResultCollectorAggregate",
+            "name": "Aggregate Report",
+            "props": {},
+            "children": []
+          },
+          {
+            "id": "node_b7a1f8c4",
+            "type": "ResultCollectorSummary",
+            "name": "Summary Report",
+            "props": {},
+            "children": []
+          },
+          {
+            "id": "node_74d9aea2",
+            "type": "ResultCollectorViewResultsTree",
+            "name": "View Results Tree",
+            "props": {
+              "captureFullData": false
+            },
+            "children": [],
+            "enabled": false
+          }
+        ]
+      },
+      {
+        "id": "node_1b87d8f2",
+        "type": "HTTPRequestDefaults",
+        "name": "HTTP Request Defaults",
+        "props": {
+          "protocol": "https",
+          "domain": "www.google.com",
+          "connectTimeoutMs": 10000,
+          "responseTimeoutMs": 30000
+        },
+        "children": []
+      }
+    ]
+  }
+}
